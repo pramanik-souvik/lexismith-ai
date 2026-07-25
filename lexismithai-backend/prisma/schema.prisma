@@ -1,0 +1,30 @@
+// prisma/schema.prisma
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id             Int       @id @default(autoincrement())
+  email          String    @unique
+  name           String
+  subscription   String
+  createdAt      DateTime  @default(now())
+  contentHistory ContentGeneration[]
+}
+
+model ContentGeneration {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  prompt      String
+  contentType String
+  content     String
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
